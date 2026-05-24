@@ -1,0 +1,115 @@
+﻿@model SMIU_HabitTracker.Models.Habit
+@{
+    ViewData["Title"] = "Create New Habit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var categories = new[] {
+        new { Icon = "💪", Name = "Health" },
+        new { Icon = "📚", Name = "Study" },
+        new { Icon = "⚡", Name = "Productivity" },
+        new { Icon = "🧘", Name = "Mindfulness" },
+        new { Icon = "🎨", Name = "Creative" },
+        new { Icon = "👥", Name = "Social" },
+        new { Icon = "💰", Name = "Finance" },
+        new { Icon = "📋", Name = "Other" }
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <div class="d-flex align-items-center">
+                    <div class="me-3">
+                        <i class="fas fa-plus-circle fa-2x gradient-text"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Create New Habit</h4>
+                        <p class="text-muted small mb-0">Define a new habit to track daily</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="Name" class="form-label fw-semibold">Habit Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="fas fa-seedling text-muted"></i>
+                            </span>
+                            <input asp-for="Name" class="form-control" placeholder="e.g., Drink 8 glasses of water, Read for 10 minutes" />
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                        <div class="form-text">Choose a specific, actionable habit name.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label fw-semibold">Description <span class="text-muted fw-normal">(Optional)</span></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Describe what this habit means to you..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Category" class="form-label fw-semibold">Category</label>
+                        <div class="row g-2">
+                            @foreach (var cat in categories)
+                            {
+                                <div class="col-md-3">
+                                    <div class="form-check habit-category-option">
+                                        <input class="form-check-input" type="radio" name="Category" value="@cat.Name" id="cat_@cat.Name" @(cat.Name == "Health" ? "checked" : "") />
+                                        <label class="form-check-label w-100 p-2 rounded text-center" for="cat_@cat.Name" style="cursor: pointer;">
+                                            <div class="fs-4">@cat.Icon</div>
+                                            <div class="small">@cat.Name</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <span asp-validation-for="Category" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label fw-semibold">Active Habit</label>
+                        <div class="form-text">Inactive habits won't appear in your dashboard.</div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Create Habit
+                        </button>
+                        <a asp-action="Dashboard" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .habit-category-option input:checked + label {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .habit-category-option label {
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+
+        .habit-category-option label:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

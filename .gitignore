@@ -1,0 +1,50 @@
+## .NET Core
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.vs/
+*.sln.docstates
+*.cache
+*.cachefile
+packages/
+**/Properties/launchSettings.json
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio
+.vs/
+.vscode/
+*.swp
+*.sln
+*.csproj.user
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+**/appsettings.Development.json
+
+## SQL Server files
+*.mdf
+*.ldf
+*.log
+
+## Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+## Misc
+*.DS_Store
+*.tmp
+*.temp
